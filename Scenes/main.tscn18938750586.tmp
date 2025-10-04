@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqo1y6q3fw81e"]
+
+[ext_resource type="PackedScene" uid="uid://c1ne8bxcs31ys" path="res://Scenes/ground_placeholder.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b806dpnxumgp6" path="res://Scenes/player.tscn" id="2_0xm2m"]
+
+[node name="Main" type="Node2D"]
+
+[node name="StaticBody2D" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(301.99997, 547)
+scale = Vector2(28.359997, 1)
+
+[node name="StaticBody2D4" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(263, 237)
+scale = Vector2(28.359997, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(131, 493.00003)
+scale = Vector2(0.32122713, 0.4115545)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(3.1130846, -172.51668)
+scale = Vector2(3.1130621, 2.429812)
+zoom = Vector2(2, 2)
+
+[node name="StaticBody2D2" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(295, 278)
+rotation = 1.5707964
+scale = Vector2(18.943893, 0.8738634)
+
+[node name="StaticBody2D3" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(295, 278)
+rotation = 1.5707964
+scale = Vector2(18.943893, 0.8738634)
