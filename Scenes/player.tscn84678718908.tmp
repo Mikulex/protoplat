@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://b806dpnxumgp6"]
+
+[ext_resource type="Script" uid="uid://cios8fmol1pcs" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://c7o4jbm64d3mm" path="res://icon.svg" id="2_6t5aa"]
+[ext_resource type="Script" uid="uid://cku6tiitj33d3" path="res://Scenes/Hook.gd" id="3_6t5aa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(128, 128)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6t5aa"]
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_cvnsp")
+max_speed = 150.0
+acceleration = 80.0
+braking = 70.0
+jump_speed = 400.0
+gravity = 1000.0
+walljump_pushback = 200.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_6t5aa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="HookJoint" type="DampedSpringJoint2D" parent="."]
+node_a = NodePath("..")
+node_b = NodePath("HookAnchor")
+script = ExtResource("3_6t5aa")
+
+[node name="Line2D" type="Line2D" parent="HookJoint"]
+points = PackedVector2Array(0, 0, 0, 0)
+
+[node name="HookAnchor" type="RigidBody2D" parent="HookJoint"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HookJoint/HookAnchor"]
+shape = SubResource("CircleShape2D_6t5aa")
+
+[node name="Sprite2D" type="Sprite2D" parent="HookJoint/HookAnchor"]
+position = Vector2(-3.8146973e-06, -1.0000038)
+scale = Vector2(0.4296875, 0.4296875)
+texture = ExtResource("2_6t5aa")
+
+[node name="HookRay" type="RayCast2D" parent="HookJoint"]
+target_position = Vector2(174, -131)
